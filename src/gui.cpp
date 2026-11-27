@@ -160,7 +160,7 @@ void GUI::renderMainPanel() {
     ImGui::SameLine();
     if (ImGui::Button("Open Replays Folder")) {
         auto dir = Mod::get()->getSaveDir() / "replays";
-        if (std::filesystem::exists(dir.toStdPath()) || std::filesystem::create_directory(dir.toStdPath())) {
+       if (std::filesystem::exists(dir.toStdPath().unwrap()) || std::filesystem::create_directory(dir.toStdPath().unwrap())) {
             utils::file::openFolder(dir);
         }
     }
