@@ -26,7 +26,7 @@ class $modify(PlayLayer) {
             mgr->createNewReplay(lvl);
         }
 
-        return PlayLayer::init(lvl, useReplay, dontCreateObjects);
+        return PlayLayer::init(lvl, dontCreateObjects);
     }
 
     void resetLevel() {
