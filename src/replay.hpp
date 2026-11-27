@@ -1,6 +1,7 @@
 #ifndef _replay_hpp
 #define _replay_hpp
 
+#include <asp/fs/std.hpp>
 #include <Geode/Geode.hpp>
 #include <gdr/gdr.hpp>
 
