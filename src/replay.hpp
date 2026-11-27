@@ -25,7 +25,7 @@ struct zReplay : gdr::Replay<zReplay, zInput> {
         duration = inputs.size() > 0 ? inputs.back().frame / framerate : 0;
 
         auto dir = geode::prelude::Mod::get()->getSaveDir() / "replays";
-        std::ofstream f(dir.toStdPath() / (name + ".gdr"), std::ios::binary);
+        std::ofstream f(dir.toStdPath().unwrap() / (name + ".gdr"), std::ios::binary);
 
         auto data = exportData(false);
 
@@ -35,11 +35,11 @@ struct zReplay : gdr::Replay<zReplay, zInput> {
 
     static zReplay* fromFile(const std::string& fileName) {
         auto dir = geode::prelude::Mod::get()->getSaveDir() / "replays";
-        if (std::filesystem::exists(dir.toStdPath()) || std::filesystem::create_directory(dir.toStdPath())) {
-            std::ifstream f(dir.toStdPath() / (fileName + ".gdr"), std::ios::binary);
+        if (std::filesystem::exists(dir.toStdPath().unwrap()) || std::filesystem::create_directory(dir.toStdPath().unwrap())) {
+            std::ifstream f(dir.toStdPath().unwrap() / (fileName + ".gdr"), std::ios::binary);
             
             if (!f.is_open()) {
-                f = std::ifstream(dir.toStdPath() / fileName, std::ios::binary);
+                f = std::ifstream(dir.toStdPath().unwrap() / fileName, std::ios::binary);
                 if (!f.is_open()) return nullptr;
             }
 
