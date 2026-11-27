@@ -60,3 +60,7 @@ class $modify(PlayLayer) {
         }
     }
 };
+
+void zBot::playSound(bool down, int id, bool player2) {
+    log::info("playSound (stub): down={}, id={}, player2={}", down, id, player2);
+}
